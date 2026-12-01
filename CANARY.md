@@ -1,3 +1,3 @@
 # Canary
 
-canary 2026-11-30
+canary 2026-12-01
