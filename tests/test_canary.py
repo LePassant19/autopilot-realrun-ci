@@ -12,6 +12,14 @@ STORY_PATHS = {"CANARY.md", "tests/test_canary.py"}
 BASE_REF_CANDIDATES = ("origin/main", "main")
 
 
+def test_ac1_canary_file_has_today_date():
+    content = CANARY_PATH.read_text(encoding="utf-8")
+    today_utc = datetime.datetime.now(datetime.timezone.utc).date()
+    assert f"canary {today_utc.isoformat()}" in content, (
+        f"{CANARY_PATH} has no 'canary {today_utc.isoformat()}' line"
+    )
+
+
 def test_ac2_canary_date_is_today_utc():
     content = CANARY_PATH.read_text(encoding="utf-8")
     match = CANARY_LINE_RE.search(content)
